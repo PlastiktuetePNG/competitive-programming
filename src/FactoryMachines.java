@@ -4,45 +4,43 @@ import java.io.InputStreamReader;
 import java.util.StringTokenizer;
 import java.io.*;
 
-// BINARY SEARCH EXAMPLE
 public class FactoryMachines {
-    static long timeUpper = Long.MAX_VALUE;
-    static long timeLower = 0;
-    static long middle;
-    public static void main(String[] args) throws IOException {
-        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
-        StringTokenizer st = new StringTokenizer(br.readLine());
-        int n = Integer.parseInt(st.nextToken());
-        int t = Integer.parseInt(st.nextToken());
-        st = new StringTokenizer(br.readLine());
-        int[] machineTime = new int[n];
-        for (int i = 0; i < n; i++) {
-            machineTime[i] = Integer.parseInt(st.nextToken());
-        }
-        long products = 0;
-        long temp = 0;
-        while(timeUpper > timeLower){
-            middle = timeLower + (timeUpper - timeLower) / 2;
-            products = 0;
-            for (int i = 0; i < machineTime.length; i++){
-                temp = middle % machineTime[i];
-                products += (middle - temp) / machineTime[i];
-                if(products > t){
-                    break;
-                }
-            }
-            if (products < t){
-                timeLower = middle +1;
-            }
-            if (products > t){
-                timeUpper = middle -1;
-            }
-            if (products == t){
-                break;
-            }
-        }
-        System.out.println(middle);
-
+   static int[] kMachTime;
+   static int tProd;
+ public static void main(String[] args) throws IOException {
+       BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+       StringTokenizer st = new StringTokenizer(br.readLine());
+       int nMach = Integer.parseInt(st.nextToken());
+       tProd = Integer.parseInt(st.nextToken());
+       kMachTime = new int[nMach];
+       st = new StringTokenizer(br.readLine());
+       for (int i = 0; i < kMachTime.length; i++){
+        kMachTime[i] = Integer.parseInt(st.nextToken());
+       }
+     System.out.println(binarySearch());
+ }
+    public static long binarySearch(){
+     long hi = Long.MAX_VALUE;
+     long lo = 0;
+     long mid;
+     while (hi > lo +1){
+         mid = lo + (hi - lo)/2;
+         if (prodInTime(mid) < tProd){
+             lo = mid;
+         } else{
+             hi = mid;
+         }
+     }
+     return hi;
     }
-
+    public static long prodInTime(long mid){
+     long prods = 0;
+     for (int i = 0; i < kMachTime.length; i++){
+         prods +=  (mid/kMachTime[i]);
+         if (prods > tProd){
+             break;
+         }
+     }
+     return prods;
+    }
 }
